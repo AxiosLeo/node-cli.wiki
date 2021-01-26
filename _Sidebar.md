@@ -1,5 +1,5 @@
 # Overview
-### [Quickly Start](quickly-start)
+### [Quickly Start](QuicklyStart)
 ### Utils
   - [debug](debug)
   - [printer](printer)
