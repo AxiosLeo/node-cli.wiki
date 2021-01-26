@@ -9,6 +9,7 @@
 
 async function a(context) {
   console.log('a');
+  // return 'c'; // will skip step 'b'
 }
 
 async function b(context) {
@@ -44,6 +45,10 @@ workflow.start({
 }).catch((context) => {
   console.log(context);
 });
+```
+
+```bash
+node work.js
 ```
 
 ## Context demo
@@ -86,6 +91,7 @@ context = {
   success: false,
   curr: {
     workflow: 'error',
+    error_step: 'c',
     start: 1611664311892,
     end: 1611664311892,
     error: Error instance
