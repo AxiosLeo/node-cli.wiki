@@ -13,11 +13,17 @@ npm install @axiosleo/cli-tool
 
 ## Quickly initialize application
 
+- Initialize application
+
 ```bash
 npm install @axiosleo/cli-tool -g
 
 cli-tool init <app-name>
+```
 
+- Make command file
+
+```bash
 # make command file
 cli-tool make <command-name> <commands-dir-path>
 
@@ -26,14 +32,16 @@ cli-tool make test ./commands/
 # will generate ./commands/test.js command file
 ```
 
-## Document
+- [Quickly Start](Quickly-Start)
+- [Command Example](Command-Example)
 
-- [Quickly Start](quickly-start)
-- [Utils](utils)
+## Utils
+
   - [debug](debug)
   - [printer](printer)
   - [locales](locales)
-  - [workflow](workflow)
+  - [Workflow](workflow)
+  - [Configuration](config)
 
 ## License
 

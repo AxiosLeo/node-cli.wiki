@@ -14,18 +14,35 @@ const app = new App({
   }
 });
 app.start();
-
-// or
-app.register(require('/path/to/your/command/file'))
-   // ... ...
-   .register(require('/path/to/your/other-command/file'));
-app.run();
 ```
 
 ## Run single command
 
+- register with command class
+
 ```js
-app.register(require('path/to/your/command/file'));
+// register with command class
+const CommandExample = require('/path/to/your/other-command/file'); 
+app.register(CommandExample);
+
+app.exec("<command-name>");
+```
+
+- register with command object
+
+```js
+const CommandExample = require('/path/to/your/other-command/file');
+const command = new CommandExample();
+app.register(command);
+
+app.exec("<command-name>");
+```
+
+- register with command file path
+
+```js
+app.register('/path/to/your/other-command/file');
+
 app.exec("<command-name>");
 ```
 
@@ -42,58 +59,4 @@ app.locale({
   sets: ['en-US', 'zh-CN'],                // cannot be empty, the first set as default.
 });
 app.start(); // set locale before start app
-```
-
-## Command example
-
-```js
-'use strict';
-
-const { Command } = require('@axiosleo/cli-tool');
-
-class CommandExample extends Command {
-    constructor() {
-    super({
-      name: 'command-name',
-      desc: 'command desc',
-      alias: ['command-alia1','command-alia2', ...],
-      args: [
-          {
-            name: 'name',     // argument name
-            mode: 'optional', // required | optional
-            desc: 'arg desc',
-            default: null     // only supported optional mode
-          }
-      ],
-      options: [
-          {
-            name: 'name',     // option name
-            short: 'n',       // like 'n'
-            mode: 'optional', // required | optional
-            desc: 'option desc',
-            default: null     // only supported optional mode
-          }
-      ],
-    });
-  }
-
-  async exec(args, options, argList, app) {
-      // do something in here
-
-      // get arg&option by name
-      const arg1 = args.argName;
-      const option1 = options.optionName;
-
-      // get arg by index
-      const arg2 = argList[index];
-
-      // ask for answer
-      const answer = await this.ask('Please input your answer');
-
-      // ask for confirm, default value is 'false'
-      const confirm = await this.confirm('Confirm do this now?', false);
-  }
-}
-
-module.exports = CommandExample;
 ```
