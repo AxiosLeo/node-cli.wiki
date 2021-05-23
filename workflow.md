@@ -119,3 +119,25 @@ context = {
   }
 }
 ```
+
+## Example
+
+```js
+const { Workflow } = require('@axiosleo/cli-tool');
+
+const workflow = new Workflow({
+  a: async function () { },
+  b: async function () { }
+});
+
+const context = {
+  workflows: ['a', 'b']
+};
+
+workflow.start(context).then((context) => {
+  console.log(context);
+}).catch((context) => {
+  console.log(context);
+});
+
+```
