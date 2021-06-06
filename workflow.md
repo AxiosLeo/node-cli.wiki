@@ -33,14 +33,9 @@ module.exports = {
 const operator = require('./operator');
 const { Workflow } = require('@axiosleo/cli-tool');
 
-const workflow = new Workflow(operator);
-workflow.start({
-  workflows: [
-    'a',
-    'b',
-    'c',
-  ]
-}).then((context) => {
+const workflow = new Workflow(operator,['a', 'b', 'c']);
+const context = {};
+workflow.start(context).then((context) => {
   console.log(context);
 }).catch((context) => {
   console.log(context);
@@ -57,7 +52,6 @@ node work.js
 
 ```js
 context = {
-  workflows: [ 'a', 'b', 'c' ],
   success: true,
   curr: {},
   step_data: {
@@ -87,7 +81,6 @@ context = {
 
 ```js
 context = {
-  workflows: [ 'a', 'b', 'c' ],
   success: false,
   curr: {
     workflow: 'error',
@@ -130,13 +123,44 @@ const workflow = new Workflow({
   b: async function () { }
 });
 
-const context = {
-  workflows: ['a', 'b']
-};
+const context = {};
 
 workflow.start(context).then((context) => {
   console.log(context);
 }).catch((context) => {
+  console.log(context);
+});
+
+```
+
+## Example For Typescript
+
+```ts
+import {
+  Workflow,
+  Context
+} from '@axiosleo/cli-tool';
+
+export interface CustomContext extends Context {
+  some_field: string;
+}
+const workflow = new Workflow<CustomContext>({
+  a: async (context: CustomContext): Promise<void> => {
+    console.log('this is step a', context);
+  },
+  b: async (context: CustomContext) => {
+    console.log('this is step b', context);
+  }
+});
+
+const context = {
+  some_field: '',
+  curr: {}
+};
+
+workflow.start(context).then((context: CustomContext) => {
+  console.log(context);
+}).catch((context: CustomContext) => {
   console.log(context);
 });
 
