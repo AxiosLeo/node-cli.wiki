@@ -1,4 +1,4 @@
-> Get details from the [code](https://github.com/AxiosCros/node-cli/blob/master/src/debug.js).
+> Get details from the [code](https://github.com/AxiosLeo/node-cli/blob/master/src/debug.js).
 
 ## Usage
 
