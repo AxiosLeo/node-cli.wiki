@@ -16,6 +16,24 @@ const app = new App({
 app.start();
 ```
 
+```typescript
+import { App } from '@axiosleo/cli-tool';
+import * as commands from '../commands';
+
+const app = new App({
+  name: 'cli',
+  version: '1.0.0',
+  desc: 'cli app description',
+  commands_sort: ['help']
+});
+
+Object.values(commands).forEach((item) => {
+  app.register(item);
+});
+
+app.start();
+```
+
 ## Run single command
 
 - register with command class
